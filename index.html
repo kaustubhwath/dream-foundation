@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dream Foundation Pipla D.B.: Cricket Player Auction</title>
+<meta name="claude:search" content="Player auction for the Dream Foundation Pipla D.B. cricket tournament. An organizer adds teams and players with base prices, then runs the auction live by tapping the team that bids, or practises against computer bidders. Players and teams can have photos, players can be edited, and bids can be corrected. Green and red cricket styling, similar to an IPL-style auction. A separate bidders view (address ending #bidders) shows the live auction to team owners.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef2ee;--surface:#fff;--ink:#10231a;--muted:#55665c;--line:#d1dbd3;--green:#0f4d34;--red:#b3261e;--ok:#0b7a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1510;--surface:#132219;--ink:#eaf2ec;--muted:#98ab9f;--line:#25392d;--green:#1f7a52;--red:#ff6a5e;--ok:#4fd18c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1510;--surface:#132219;--ink:#eaf2ec;--muted:#98ab9f;--line:#25392d;--green:#1f7a52;--red:#ff6a5e;--ok:#4fd18c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--green);color:#f7f7f2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:12px;flex-wrap:wrap}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif}
+.logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#d93a2f;margin-right:8px}
+.sub{font-size:14px;opacity:.85}
+h1{font-size:clamp(30px,5.5vw,52px);line-height:1.04;font-weight:800;margin:30px 0 8px}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 20px}
+h2.sec{font-size:26px;font-weight:800;margin:34px 0 12px}
+button{font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;border-radius:6px;border:2px solid var(--ink);padding:10px 16px;background:var(--ink);color:var(--bg)}
+button:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.alt{background:transparent;color:var(--ink)}
+button.alt:hover:not(:disabled){color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:inherit;padding:9px 10px;border:2px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+label{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1;min-width:120px}
+.trow{display:flex;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap}.trow input:not([type=file]){flex:1;min-width:120px}
+.plist{list-style:none;margin:12px 0 0;padding:0;max-height:420px;overflow:auto}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.plist small{color:var(--muted)}
+.plist button{padding:4px 10px;font-size:13px}
+.block{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.pl{background:var(--green);color:#f7f7f2;padding:26px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:240px}
+.pl .ic{font-size:60px;line-height:1}
+.pl h2{font-size:34px;font-weight:800;line-height:1.05}
+.pl p{margin:0;opacity:.85}
+.bd{padding:24px;display:flex;flex-direction:column;gap:10px}
+.meta{font-size:14px;color:var(--muted)}
+.big{font:800 50px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.clock i{display:block;height:100%;background:var(--ok);width:100%}
+.clock.low i{background:var(--red)}
+.note{min-height:22px;font-weight:600}
+.note.good{color:var(--ok)}.note.bad{color:var(--red)}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tb button{text-align:left;font-weight:500;line-height:1.3}
+.tb button b{display:block;font-size:16px}
+.tb button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.result{padding:14px 16px;border-radius:4px;font-weight:600;border:2px dashed var(--red);background:var(--surface)}
+.queue,.squads{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.q small{color:var(--muted);display:block}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.live{background:var(--red);color:#fff;border-color:var(--red)}.tag.sold{color:var(--ok);border-color:var(--ok)}
+.sq{background:var(--surface);border-top:6px solid var(--green);padding:12px 14px;border-radius:4px;font-size:15px}
+.sq ul{list-style:none;padding:0;margin:6px 0 0}.sq li{display:flex;justify-content:space-between;gap:8px}
+.empty{color:var(--muted)}
+.ph{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.phbig{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #f7f7f2;background:#0b3524;margin-bottom:6px}
+input[type=file]{padding:6px}
+.tbn{display:block;width:100%;height:48px;object-fit:cover;border-radius:4px;margin-bottom:6px}
+.bd .tbn{height:64px;margin:0}
+.sq .tbn{height:84px}
+.fl{position:relative;flex-direction:row;align-items:center;font:600 14px "IBM Plex Sans",sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.fl input{position:absolute;opacity:0;width:1px;height:1px}
+.fl:focus-within{outline:3px solid var(--red);outline-offset:2px}
+footer{margin:44px 0 30px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.block{grid-template-columns:1fr}.pl{min-height:0}.big{font-size:40px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><i></i>Dream Foundation Pipla D.B.</div><div class="sub">Cricket tournament · Player auction</div></div></header>
+<main class="wrap" id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+/* Standalone live link: browser-to-browser connection (PeerJS). The organizer's page is the host; bidders connect to it. */
+(function(){
+ const isB=location.hash==="#bidders";
+ let room=new URLSearchParams(location.search).get("room")||"";
+ if(!isB){try{room=localStorage.getItem("dfp-room")||""}catch(e){}if(!room){room=Math.random().toString(36).slice(2,8);try{localStorage.setItem("dfp-room",room)}catch(e){}}}
+ const PID="dfp-auction-"+room.replace(/[^a-z0-9]/gi,"");
+ if(typeof Peer==="undefined"){window.claude={use:async()=>null};return}
+ if(!isB){
+  const conns=new Set(),bidCbs=[];let last=null;
+  const box=document.createElement("div");
+  box.style.cssText="width:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px";
+  const url=location.href.split(/[?#]/)[0]+"?room="+room+"#bidders";
+  const lab=document.createElement("span");lab.textContent="Bidders' link:";
+  const inp=document.createElement("input");inp.readOnly=true;inp.value=url;inp.setAttribute("aria-label","Bidders link");
+  inp.style.cssText="flex:1;min-width:200px;padding:6px 8px;border-radius:6px;border:2px solid #f7f7f2;background:#fff;color:#10231a;font:inherit";
+  const cp=document.createElement("button");cp.textContent="Copy link";cp.style.cssText="padding:6px 12px";
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(url);cp.textContent="Copied"}catch(e){inp.select();cp.textContent="Now press copy"}};
+  const st=document.createElement("span");
+  box.append(lab,inp,cp,st);document.querySelector("header .wrap").append(box);
+  const upd=m=>{st.textContent=m||(conns.size+" bidder"+(conns.size===1?"":"s")+" connected")};
+  upd("Starting…");
+  const peer=new Peer(PID);
+  peer.on("open",()=>upd());
+  peer.on("error",e=>upd(e.type==="unavailable-id"?"This auction is already open in another tab.":"Connection problem ("+e.type+")"));
+  peer.on("connection",c=>{
+   c.on("open",()=>{conns.add(c);c.send({t:"state",d:last||{phase:"setup",ts:Date.now()}});upd()});
+   c.on("data",m=>{if(m&&m.t==="bid"&&typeof m.id==="string")bidCbs.forEach(cb=>cb({docChanges:()=>[{type:"modified",doc:{id:m.id,data:()=>m.d}}]}))});
+   const gone=()=>{conns.delete(c);upd()};c.on("close",gone);c.on("error",gone);
+  });
+  const hostDB={doc:()=>({set:async d=>{last=d;conns.forEach(c=>{try{c.send({t:"state",d})}catch(e){}})}}),
+   collection:()=>({onSnapshot:cb=>{bidCbs.push(cb);setTimeout(()=>cb({docChanges:()=>[]}),0);return()=>{}}})};
+  window.claude={use:async n=>n==="db"?hostDB:null};
+ }else{
+  let conn=null,bstate=null;const subs=[];
+  const bdb={doc:p=>({
+   onSnapshot:next=>{if(p==="live/state"){subs.push(next);if(bstate)next({exists:true,data:()=>bstate})}return()=>{}},
+   set:async d=>{if(!conn||!conn.open)throw new Error("offline");conn.send({t:"bid",id:p.split("/")[1],d})}})};
+  const peer=new Peer();
+  const connect=()=>{conn=peer.connect(PID,{reliable:true});
+   conn.on("data",m=>{if(m&&m.t==="state"){bstate=m.d;subs.forEach(f=>f({exists:true,data:()=>bstate}))}});
+   conn.on("close",()=>setTimeout(connect,3000));};
+  peer.on("open",connect);
+  peer.on("error",e=>{if(e.type==="peer-unavailable")setTimeout(connect,4000)});
+  window.claude={use:async n=>n==="db"?bdb:null};
+ }
+})();
+</script>
+
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const ROLES=["Batter","Bowler","All-rounder","Wicketkeeper"];
+const REG="Parth Kadhe,A,72;Parth Sarkar,B,16;Sushant Thakre,A,31;Amanat Khadka,A,55;Yuvraj Ravindra Yergude,W,17;Tanmay Vaidya,A,17;Himanshu Mastakar,A,15;Anukalp Chaudhari,B,31;Jitesh Rupesh Dhawale,W,17;Vijay Kumar Yadav,B,1;Nayanshri Thakre,A,35;Akshara Mangesh Janbandhu,A,12;Arshalan Rowab Ahmad Siddiqui,A,7;Naksh M Thakre,A,07;Hardik Topchand Sawarkar,A,02;Harshit Rupesh Dhavle,B,27;Atharv Sanjay Patil,B,09;Tejas Kailash Dhawale,A,17;Ashwin Charandas Perkande,A,18;Rudraksha Vilas Thakre,A,18;Aradhya Jayant Wandile,A,18;Vihan Kishor Tandulkar,A,18;Niraj Mukesh Kunjekar,A,17;Devanshu Ishwar Wath,A,33;Atharv Dhanraj Chakole,B,01;Chinmay Sawarkar,A,38;Rishab S Prasad,B,7;Mandeep Yadav,A,12;Vishal Jagdish Patil,B,1;Karan Pramod Vorade,A,44;Mrunal Devendra Khoke,A,45;Bhunesh R Wanjari,A,24;Aditya V Dhawale,B,12;Drup S Malve,A,14;Priyan Subhash Vayiale,A,07;Prawjal Purushotam Wasnik,B,7;Aditya Ravindra Moharkar,B,28;Prajwal S Nirmal,B,93;Lucky Vivek Warade,B,33;Shreyash R Landge,A,95;Prathamesh Warade,B,33;Bhavesh Vinod Shrivastav,A,30;Tanmay Devendra Sawarkar,A,18;Darsh Dayal Thavkar,B,45;Himanshu Nemraj Prakhi,A,18;Ayush Mahesh Khapre,B,14;Manav Khushal Sonwane,A,01;Arnav Ganpat Khillare,B,18;Adarsh Ganpat Khillare,B,30;Naksh S Hinge,A,7;Prins Vinod Samarth,A,14;Pratham Sunil Malve,A,5;Dewanshu Vinod Kale,A,45;Yash Ganpat Khillare,A,325;Anshu Subhash Wadibhasme,A,18;Yash Sanjay Kupale,B,7;Lokesh S Sawarkar,B,14;Bhunesh Girdhar Sawarkar,B,45;Vihan Pravin Menghare,B,18;Chaitanya Prakash Bobde,B,23;Ronak Sanjay Rajurkar,B,3;Aarav Ganesh Badwaik,B,04;Manthan Prakash Bobade,B,99;Ayush S Wandhare,B,01;Durgesh M Wanjar,B,14;Kuldeep Yadav,A,27;Aaryan R Moharkar,B,28;Harshal R Choudhary,B,15;Varad R Mulmule,B,01;Om D Domke,B,00;Mayuresh D Mulmule,A,16;Viraj Pankaj Wandile,B,06;Ujwal Vyahare,A,35;Yash R Talmale,B,33;Lucky P Dhawale,B,33;Vansh Vinod Samarth,A,06;Tanmay Wagh,A,10;Mahir,W,18;Arsh Anil Gedam,B,34;Yaduraj Dharmraj Tekade,B,28;Naitik Bhojraj Kawle,B,38-40;Bhavesh Bhad,B,25;Ayagya,A,25;Shreyash Bante,A,15;Virat Praful Ulhe,B,18;Manthan Kolte,B,45;Sanskar Gahukar,A,77;Abhay Dodke,B,22;Vansh Parteki,A,33;Arav Rajurkar,B,33;Mohit Kumbhare,B,92;Atul Bawane,A,23;Saurabh P Datarkar,B,18;Lalla Rajesh Menghre,A,18;Rehansh Rajesh Gore,B,33;Vishesh D Thawkar,B,3;Saif Salmani,A,11;Daksh D Gupta,W,7;Ambar Arun Tiwari,B,10;Shyam Nitin Paturkar,B,18;Kaustubh B Tekade,B,18;Gaurav Kasavgod,B,17;Ishant Rakesh Wath,A,01;Sahish Invate,A,05;Mihir Bonde,A,02;Saksham Kunjekar,B,02;Shivani Ka,A,22;Aishwaraya Tekade,A,18;Yugaant,A,360;Pranay Dhanraj Landge,B,07;Prit Janbandhu,A,15;Khanak Talmale,B,10;Yatharth Ingulkar,A,44;Kalyani Charde,W,27;Niharika Thakre,A,15";
+const av=p=>p.ph?`<img class="ph" src="${p.ph}" alt="">`:`<span class="ph" style="display:grid;place-items:center">🏏</span>`;
+function shrink(f,cb,W=240,H=240){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const k=Math.min(im.width/W,im.height/H),sw=W*k,sh=H*k;c.getContext("2d").drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,W,H);cb(c.toDataURL("image/jpeg",.75))};im.onerror=()=>{$("perr").textContent="That image could not be read. Try a JPG or PNG."};im.src=r.result};r.readAsDataURL(f)}
+const tb=i=>S.tph[i]?`<img class="tbn" src="${S.tph[i]}" alt="">`:"";
+const pv=()=>{const s=pend!==null?pend:(S.players[ed]||{}).ph;$("pv").innerHTML=s?`<img class="ph" src="${s}" alt="Photo preview"><button class="alt" id="rph">Remove photo</button>`:""};
+let S={teams:["Team 1","Team 2","Team 3","Team 4"],players:[],tph:[],purse:100000,step:500,max:4,mode:"live",me:0};
+try{const x=JSON.parse(localStorage.getItem("dfp-auction")||"null");if(x&&x.teams)S={...S,...x}}catch(e){}
+const save=()=>{try{localStorage.setItem("dfp-auction",JSON.stringify(S))}catch(e){}};
+let ed=-1,pend=null,phase="setup",rt=[],pls=[],idx=-1,cur=null,end=0,msg="",mc="",tm=0;
+const TOTAL=15000;
+
+/* ---------- setup ---------- */
+function setup(){
+ const E=S.players[ed]||{n:"",r:"Batter",b:S.step*2,ph:""};sync();
+ const sample=[["Ravi Menon","Batter",3000],["Tomas Whitfield","Bowler",2000],["Kabir Anand","All-rounder",4000],["Liam O'Dell","Wicketkeeper",2500],["Sandeep Rao","Bowler",1500],["Imran Qadri","All-rounder",3500]];
+ $("app").innerHTML=`<h1>Set up your auction.<br>Add teams and players.</h1>
+ <p class="lede">Enter the team names, add every player with a base price, then start. Your list is kept on this device so you can run another auction later.</p>
+ <div class="grid2">
+  <div class="card"><h3>Teams</h3><div style="margin-top:10px">${S.teams.map((t,i)=>`<div class="trow">${S.tph[i]?`<img class="tbn" style="width:84px;height:44px;margin:0" src="${S.tph[i]}" alt="">`:""}<input data-tn="${i}" value="${esc(t)}" aria-label="Team ${i+1} name" maxlength="28"><label class="fl">${S.tph[i]?"Change":"Add"} banner<input type="file" accept="image/*" data-tf="${i}" aria-label="Banner photo for ${esc(t)}"></label>${S.tph[i]?`<button class="alt" data-rtp="${i}">Remove banner</button>`:""}${S.teams.length>2?`<button class="alt" data-rt="${i}" aria-label="Remove ${esc(t)}">Remove</button>`:""}</div>`).join("")}</div>
+   <button class="alt" id="addt" ${S.teams.length>=8?"disabled":""}>Add team</button></div>
+  <div class="card"><h3>Rules</h3><div class="row" style="margin-top:10px">
+   <label>Purse per team (₹)<input type="number" min="1000" step="1000" data-set="purse" value="${S.purse}"></label>
+   <label>Bid step (₹)<input type="number" min="1" data-set="step" value="${S.step}"></label>
+   <label>Players per team<input type="number" min="1" max="15" data-set="max" value="${S.max}"></label></div>
+   <div class="row" style="margin-top:12px"><label>Auction mode<select id="mode"><option value="live" ${S.mode==="live"?"selected":""}>Live: I tap the team that bids</option><option value="practice" ${S.mode==="practice"?"selected":""}>Practice: computer teams bid</option></select></label>
+   <label ${S.mode==="practice"?"":'style="display:none"'}>You run<select id="me">${S.teams.map((t,i)=>`<option value="${i}" ${S.me==i?"selected":""}>${esc(t)}</option>`).join("")}</select></label></div></div>
+ </div>
+ <h2 class="sec">Players (${S.players.length})</h2>
+ <div class="card"><div class="row">
+  <label>Player name<input id="pn" maxlength="32" value="${esc(E.n)}"></label>
+  <label>Shirt no.<input id="pj" maxlength="5" value="${esc(E.no||"")}"></label>
+  <label>Role<select id="pr">${ROLES.map(r=>`<option ${r===E.r?"selected":""}>${r}</option>`).join("")}</select></label>
+  <label>Base price (₹)<input id="pb" type="number" min="1" value="${E.b}"></label>
+  <label>Photo (optional)<input id="pf" type="file" accept="image/*"></label>
+  <span id="pv" class="row"></span>
+  <button id="addp">${ed>=0?"Save changes":"Add player"}</button>${ed>=0?'<button class="alt" id="canc">Cancel</button>':""}</div>
+  <div class="note bad" id="perr" role="status"></div>
+  <ul class="plist">${S.players.length?S.players.map((p,i)=>`<li><span style="display:flex;align-items:center;gap:10px">${av(p)}<span><b>${esc(p.n)}</b> <small>${p.no?"Shirt "+esc(p.no)+" · ":""}${p.r} · base ${fmt(p.b)}</small></span></span><span class="row"><button class="alt" data-ep="${i}" aria-label="Edit ${esc(p.n)}">Edit</button><button class="alt" data-rp="${i}" aria-label="Remove ${esc(p.n)}">Remove</button></span></li>`).join(""):'<li class="empty">No players yet. Add players above, or load a sample list.</li>'}</ul>
+  <div class="row" style="margin-top:12px"><button id="reg">Load registered players (${REG.split(";").length})</button><button class="alt" id="samp">Load 6 sample players</button><button class="alt" id="shuf" ${S.players.length?"":"disabled"}>Shuffle order</button><button class="alt" id="clr" ${S.players.length?"":"disabled"}>Clear all players</button></div>
+  <div class="row" style="margin-top:12px"><label>Set one base price for all players (₹)<input id="bulk" type="number" min="1" value="${S.step*2}"></label><button class="alt" id="bulkb" ${S.players.length?"":"disabled"}>Apply to all</button></div></div>
+ <p style="margin-top:22px"><button id="go" ${S.players.length?"":"disabled"}>Start auction</button></p>
+ <footer>Practice mode uses fictional computer bidding. In live mode every bid is entered by you.</footer>`;
+ pv();$("samp").onclick=()=>{S.players=sample.map(([n,r,b])=>({n,r,b}));save();setup()};
+}
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.dataset.tn!==undefined){S.teams[+t.dataset.tn]=t.value||"Team "+(+t.dataset.tn+1);save()}
+ if(t.dataset.set){S[t.dataset.set]=Math.max(1,+t.value||1);save()}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="pf"){const f=e.target.files[0];if(f)shrink(f,d=>{pend=d;pv()})}
+ if(e.target.dataset.tf!==undefined){const i=+e.target.dataset.tf,f=e.target.files[0];if(f)shrink(f,d=>{S.tph[i]=d;save();setup()},480,160)}
+ if(e.target.id==="fp"){const p=pls[+e.target.value];$("ft").value=p.to;$("fa").value=p.pr}
+ if(e.target.id==="mode"){S.mode=e.target.value;save();setup()}
+ if(e.target.id==="me"){S.me=+e.target.value;save()}
+ if(e.target.dataset.tn!==undefined&&phase==="setup")setup();
+});
+
+/* ---------- auction ---------- */
+function startAuction(){
+ rt=S.teams.map(n=>({n,purse:S.purse,squad:[]}));
+ pls=S.players.map(p=>({...p,st:"wait",v:p.b*(2+Math.random()*3),a:S.teams.map(()=>.6+Math.random()*.6)}));
+ idx=-1;next();
+}
+function next(){
+ idx++;msg="";mc="";
+ if(idx>=pls.length){phase="done";cur=null;clearTimeout(tm);return draw()}
+ pls[idx].st="live";cur={p:pls[idx],bid:0,lead:null,h:[]};phase="live";end=Date.now()+TOTAL;draw();
+}
+const nextAmt=()=>cur.lead===null?cur.p.b:cur.bid+S.step;
+const why=(t,a)=>t.squad.length>=S.max?"Squad full":t.purse<a?"Not enough purse":"";
+function bid(i){
+ if(phase!=="live")return;const t=rt[i],a=nextAmt();
+ if(cur.lead===i)return;
+ if(why(t,a)){if(S.mode==="live"||i===S.me){msg=t.n+": "+why(t,a).toLowerCase()+".";mc="bad";draw()}return}
+ cur.h.push({t:i,a});cur.bid=a;cur.lead=i;
+ if(S.mode==="practice"){end=Math.max(end,Date.now()+8000);msg=i===S.me?"You lead at "+fmt(a)+".":t.n+" bids "+fmt(a)+".";mc=i===S.me?"good":""}
+ else{msg=t.n+" bids "+fmt(a)+".";mc="good"}
+ draw();
+}
+function undo(){
+ if(phase!=="live"||!cur.h.length)return;cur.h.pop();const l=cur.h[cur.h.length-1];
+ cur.lead=l?l.t:null;cur.bid=l?l.a:0;msg="Last bid removed.";mc="";draw();
+}
+function close(sold){
+ if(phase!=="live")return;const p=cur.p;
+ if(sold&&cur.lead!==null){const t=rt[cur.lead];t.purse-=cur.bid;t.squad.push({n:p.n,pr:cur.bid,i:idx});p.st="sold";p.to=cur.lead;p.pr=cur.bid;msg=p.n+" sold to "+t.n+" for "+fmt(cur.bid)+".";mc="good"}
+ else{p.st="unsold";msg=p.n+" went unsold.";mc=""}
+ phase="gap";draw();
+ if(S.mode==="practice")tm=setTimeout(next,3000);
+}
+setInterval(()=>{
+ if(phase!=="live"||S.mode!=="practice")return;
+ const left=end-Date.now();if(left<=0)return close(true);
+ const c=$("clk");if(c){c.firstElementChild.style.width=Math.min(100,left/TOTAL*100)+"%";c.classList.toggle("low",left<4000);$("secs").textContent=Math.ceil(left/1000)+" s left"}
+},200);
+setInterval(()=>{
+ if(phase!=="live"||S.mode!=="practice")return;
+ const a=nextAmt(),c=rt.map((t,i)=>i).filter(i=>i!==S.me&&i!==cur.lead&&!why(rt[i],a)&&a<=cur.p.v*cur.p.a[i]);
+ if(c.length&&Math.random()<.55)bid(c[Math.floor(Math.random()*c.length)]);
+},1300);
+
+const editor=()=>`<div class="card" style="margin-top:12px"><h3>Edit bid</h3><div class="row" style="margin-top:8px"><label>Team<select id="ct">${rt.map((t,i)=>`<option value="${i}" ${cur.lead===i?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label><label>Bid amount (₹)<input id="ca" type="number" min="1" value="${nextAmt()}"></label><button id="setb">Set bid</button></div><div class="meta">Use this when a team bids an amount other than the next step.</div></div>`;
+function setBid(){const i=+$("ct").value,a=Math.round(+$("ca").value),t=rt[i],min=cur.lead===null?cur.p.b:cur.bid+1;
+ if(!(a>=min)){msg="Bid must be at least "+fmt(min)+".";mc="bad";return draw()}
+ const w=why(t,a);if(w){msg=t.n+": "+w.toLowerCase()+".";mc="bad";return draw()}
+ cur.h.push({t:i,a});cur.bid=a;cur.lead=i;msg=t.n+" bids "+fmt(a)+".";mc="good";draw()}
+const fixer=()=>{const sold=pls.map((p,i)=>[p,i]).filter(([p])=>p.st==="sold");if(!sold.length)return"";return `<div class="card" style="margin:12px 0"><h3>Edit a result</h3><div class="row" style="margin-top:8px"><label>Player<select id="fp">${sold.map(([p,i])=>`<option value="${i}">${esc(p.n)}</option>`).join("")}</select></label><label>Sold to<select id="ft">${rt.map((t,i)=>`<option value="${i}" ${i===sold[0][0].to?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label><label>Price (₹)<input id="fa" type="number" min="1" value="${sold[0][0].pr}"></label><button id="fix">Update result</button></div><div class="note ${mc}" role="status">${esc(msg)}</div></div>`};
+function fix(){const i=+$("fp").value,p=pls[i],nt=+$("ft").value,pr=Math.round(+$("fa").value);
+ if(!(pr>0)){msg="Enter a price above ₹0.";mc="bad";return draw()}
+ const o=rt[p.to];o.squad=o.squad.filter(s=>s.i!==i);o.purse+=p.pr;
+ const t=rt[nt],w=t.squad.length>=S.max?"squad full":t.purse<pr?"not enough purse":"";
+ if(w){o.squad.push({n:p.n,pr:p.pr,i});o.purse-=p.pr;msg=t.n+": "+w+". Result not changed.";mc="bad";return draw()}
+ t.purse-=pr;t.squad.push({n:p.n,pr,i});p.to=nt;p.pr=pr;msg="Result updated.";mc="good";draw()}
+function draw(){
+ sync();if(phase==="setup")return setup();
+ const live=S.mode==="live";let top="";
+ if(phase==="done"){top=`<div class="result">Auction complete. ${pls.filter(p=>p.st==="sold").length} players sold, ${pls.filter(p=>p.st==="unsold").length} unsold.</div>${fixer()}<p><button id="again">Back to setup for a new auction</button></p>`}
+ else{const p=cur.p,a=nextAmt(),g=phase==="gap";
+  top=`<section class="block" aria-label="Player on the block"><div class="pl">${p.ph?`<img class="phbig" src="${p.ph}" alt="Photo of ${esc(p.n)}">`:`<div class="ic" aria-hidden="true">${p.r==="Bowler"?"🎯":p.r==="All-rounder"?"⭐":p.r==="Wicketkeeper"?"🧤":"🏏"}</div>`}<h2>${esc(p.n)}</h2><p>${p.no?"Shirt no. "+esc(p.no)+" · ":""}${p.r} · Base price ${fmt(p.b)}</p><p>Player ${idx+1} of ${pls.length}</p></div>
+  <div class="bd"><div class="meta">${cur.lead===null?"Opening price":"Current bid"}</div><div class="big">${fmt(cur.lead===null?p.b:cur.bid)}</div>
+  <div class="meta">${cur.lead===null?"No bids yet":"Held by "+esc(rt[cur.lead].n)}</div>${cur.lead===null?"":tb(cur.lead)}
+  ${live?"":`<div id="secs" class="meta"></div><div class="clock" id="clk"><i></i></div>`}
+  <div class="note ${mc}" role="status">${esc(msg)}</div>
+  ${g?(live?'<button id="nxt">Next player</button>':'<div class="meta">Next player coming up…</div>'):""}</div></section>
+  ${g?"":`<h3 style="margin:16px 0 8px">${live?"Tap the team that raises its paddle":"Place your bid"}</h3><div class="tb">${rt.map((t,i)=>{const r=why(t,a),dis=!!r||cur.lead===i||(!live&&i!==S.me);return `<button class="${cur.lead===i?"on":""}" data-b="${i}" ${dis?"disabled":""}>${tb(i)}<b>${esc(t.n)}</b>${cur.lead===i?"Highest bid":r?r:fmt(a)}<br><small>Purse ${fmt(t.purse)}</small></button>`}).join("")}</div>
+  <div class="row" style="margin-top:12px">${live?`<button id="sold" ${cur.lead===null?"disabled":""}>Sold${cur.lead!==null?" to "+esc(rt[cur.lead].n):""}</button>`:""}<button class="alt" id="undo" ${cur.h.length?"":"disabled"}>Undo last bid</button>${live?'<button class="alt" id="uns">Unsold</button>':""}</div>${live?editor():""}`}`}
+ $("app").innerHTML=`<h1>${phase==="done"?"Final squads":"Auction in progress"}</h1>${top}
+ <h2 class="sec">Auction order</h2><div class="queue">${pls.map(p=>`<div class="q"><div style="display:flex;gap:10px;align-items:center">${av(p)}<div><b>${esc(p.n)}</b><small>${p.no?"Shirt "+esc(p.no)+" · ":""}${p.r} · base ${fmt(p.b)}</small></div></div><span class="tag ${p.st==="live"?"live":p.st==="sold"?"sold":""}">${p.st==="live"?"On the block":p.st==="sold"?esc(rt[p.to].n)+" "+fmt(p.pr):p.st==="unsold"?"Unsold":"Waiting"}</span></div>`).join("")}</div>
+ <h2 class="sec">Squads and purses</h2><div class="squads">${rt.map((t,i)=>`<div class="sq">${tb(i)}<h3>${esc(t.n)}${!live&&i===S.me?" (you)":""}</h3><div class="meta">Purse left ${fmt(t.purse)} · ${t.squad.length}/${S.max} players</div><ul>${t.squad.length?t.squad.map(s=>`<li><span>${esc(s.n)}</span><b>${fmt(s.pr)}</b></li>`).join(""):'<li class="empty">No players yet</li>'}</ul></div>`).join("")}</div>`;
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="addt"){S.teams.push("Team "+(S.teams.length+1));save();setup()}
+ else if(b.dataset.rt!==undefined){S.teams.splice(+b.dataset.rt,1);S.tph.splice(+b.dataset.rt,1);S.me=0;save();setup()}
+ else if(b.dataset.rp!==undefined){S.players.splice(+b.dataset.rp,1);ed=-1;pend=null;save();setup()}
+ else if(b.id==="addp"){
+  const n=$("pn").value.trim(),pr=+$("pb").value;
+  if(!n){$("perr").textContent="Enter the player's name.";return}
+  if(!(pr>0)){$("perr").textContent="Enter a base price above ₹0.";return}
+  const o={n,no:$("pj").value.trim(),r:$("pr").value,b:Math.round(pr),ph:pend!==null?pend:(S.players[ed]||{}).ph||""};
+  if(ed>=0)S.players[ed]=o;else S.players.push(o);
+  ed=-1;pend=null;save();setup();$("pn").focus()}
+ else if(b.id==="reg"){S.players=REG.split(";").map(x=>{const[n,r,no]=x.split(",");return{n,no,r:r==="A"?"All-rounder":r==="W"?"Bowler":"Batter",b:S.step*2,ph:""}});ed=-1;pend=null;save();setup()}
+ else if(b.id==="bulkb"){const v=Math.round(+$("bulk").value);if(v>0){S.players.forEach(p=>p.b=v);save();setup()}}
+ else if(b.id==="shuf"){for(let i=S.players.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.players[i],S.players[j]]=[S.players[j],S.players[i]]}save();setup()}
+ else if(b.id==="clr"){S.players=[];save();setup()}
+ else if(b.id==="go"){phase="live";startAuction()}
+ else if(b.id==="again"){phase="setup";setup()}
+ else if(b.dataset.rtp!==undefined){S.tph[+b.dataset.rtp]="";save();setup()}
+ else if(b.id==="setb")setBid();
+ else if(b.id==="fix")fix();
+ else if(b.dataset.ep!==undefined){ed=+b.dataset.ep;pend=null;setup();$("pn").focus()}
+ else if(b.id==="canc"){ed=-1;pend=null;setup()}
+ else if(b.id==="rph"){pend="";pv()}
+ else if(b.dataset.b!==undefined)bid(+b.dataset.b);
+ else if(b.id==="undo")undo();
+ else if(b.id==="sold")close(true);
+ else if(b.id==="uns")close(false);
+ else if(b.id==="nxt")next();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pn")$("addp").click()});
+/* ---------- live sync (organizer) ---------- */
+let DB=null,wr=false,busy=false,again=false,sent=false;
+const RC={"Batter":"B","Bowler":"W","All-rounder":"A","Wicketkeeper":"K"};
+function snap(){return{phase,mode:S.mode,max:S.max,step:S.step,ts:Date.now(),idx,total:pls.length,msg,teams:rt.map(t=>({n:t.n,purse:t.purse,sq:t.squad.map(s=>[s.n,s.pr])})),cur:cur?{n:cur.p.n,no:cur.p.no||"",r:cur.p.r,b:cur.p.b,bid:cur.bid,lead:cur.lead,next:nextAmt()}:null,pl:pls.map(p=>[p.n,p.no||"",RC[p.r]||"B",p.st,p.to==null?-1:p.to,p.pr||0])}}
+function sync(){if(!DB||!wr||(phase==="setup"&&!sent))return;clearTimeout(sync.t);sync.t=setTimeout(flush,350)}
+async function flush(){if(busy){again=true;return}busy=true;try{await DB.doc("live/state").set(phase==="setup"?{phase:"setup",ts:Date.now()}:snap());sent=true}catch(e){}busy=false;if(again){again=false;flush()}}
+const seenR={};
+function applyReq(id,d){
+ if(!d||phase!=="live"||S.mode!=="live"||d.pi!==idx||seenR[id]===d.ts)return;seenR[id]=d.ts;
+ const i=+id.slice(1),t=rt[i];if(!t)return;
+ const a=Math.round(+d.amt),min=cur.lead===null?cur.p.b:cur.bid+1;
+ if(!(a>=min)||why(t,a)||cur.lead===i)return;
+ cur.h.push({t:i,a});cur.bid=a;cur.lead=i;msg=t.n+" bids "+fmt(a)+" (from phone"+(d.who?", "+d.who:"")+").";mc="good";draw();
+}
+async function initDb(){
+ try{if(typeof claude==="undefined")return;DB=await claude.use("db");if(!DB)return;
+  const U=await claude.use("user");wr=U?(await U.isOwner()||await U.canEdit()):true;
+  if(wr){let first=true;DB.collection("bids").onSnapshot(s=>{if(first){first=false;return}s.docChanges().forEach(c=>{if(c.type!=="removed")applyReq(c.doc.id,c.doc.data())})},()=>{});sync()}
+ }catch(e){}
+}
+/* ---------- bidders' view ---------- */
+let B=null,bd=null,ready=false,err=false,bteam=-1,bname="";
+try{bteam=+(localStorage.getItem("dfp-bt")||-1);bname=localStorage.getItem("dfp-bn")||""}catch(e){}
+const ROLEN={B:"Batter",W:"Bowler",A:"All-rounder",K:"Wicketkeeper"};
+async function bidderView(){
+ document.querySelector(".sub").textContent="Bidders view · live";
+ renderB();
+ document.addEventListener("change",e=>{if(e.target.id==="bt")renderB()});
+ document.addEventListener("click",e=>{if(e.target.id==="bbtn")sendBid()});
+ try{if(typeof claude!=="undefined")bd=await claude.use("db")}catch(e){}
+ if(!bd)return renderB();
+ bd.doc("live/state").onSnapshot(s=>{B=s.exists?s.data():null;ready=true;renderB()},()=>{err=true;renderB()});
+ setTimeout(()=>{if(!ready){err=true;renderB()}},10000);
+}
+async function sendBid(){
+ const ti=+$("bt").value,c=B&&B.cur;if(!c)return;
+ bname=$("bn").value.trim();bteam=ti;
+ try{localStorage.setItem("dfp-bt",ti);localStorage.setItem("dfp-bn",bname)}catch(e){}
+ try{await bd.doc("bids/t"+ti).set({pi:B.idx,amt:c.next,who:bname||"Bidder",ts:Date.now()});$("bnote").textContent="Bid of "+fmt(c.next)+" sent to the organizer."}
+ catch(e){$("bnote").textContent="Could not send the bid. Check your connection, or call your bid out to the organizer."}
+}
+function renderB(){
+ const a=$("app");
+ if(!$("bcur"))a.innerHTML='<h1>Live auction</h1><p class="lede" id="bst"></p><div id="bcur"></div><div id="bp"></div><div id="bl"></div>';
+ const st=$("bst");
+ if(!bd){st.textContent="Sign in to claude.ai to watch the live auction.";return}
+ if(!ready){st.textContent=err?"Could not load the auction. Check your connection and reload the page.":"Connecting…";return}
+ if(!B||B.phase==="setup"){st.textContent="The auction has not started yet. This page updates by itself.";$("bcur").innerHTML="";$("bp").innerHTML="";$("bl").innerHTML="";return}
+ const c=B.cur,lv=B.phase==="live"&&B.mode==="live"&&c;
+ st.textContent=B.phase==="done"?"The auction is finished. Final squads are below.":B.mode==="practice"?"Practice auction in progress. Bidding from phones is off.":B.phase==="gap"?"Sold. The next player is coming up.":"The auction is live.";
+ $("bcur").innerHTML=c&&B.phase!=="done"?`<section class="block" aria-label="Player on the block"><div class="pl"><h2>${esc(c.n)}</h2><p>${c.no?"Shirt no. "+esc(c.no)+" · ":""}${esc(c.r)} · Base price ${fmt(c.b)}</p><p>Player ${B.idx+1} of ${B.total}</p></div><div class="bd"><div class="meta">${c.lead==null?"Opening price":"Current bid"}</div><div class="big">${fmt(c.lead==null?c.b:c.bid)}</div><div class="meta">${c.lead==null?"No bids yet":"Held by "+esc(B.teams[c.lead].n)}</div><div class="note" role="status">${esc(B.msg||"")}</div></div></section>`:"";
+ if(B.mode==="live"&&B.phase!=="done"){
+  if(!$("bt")||$("bt").options.length!==B.teams.length){$("bp").innerHTML=`<div class="card" style="margin-top:12px"><h3>Place a bid</h3><div class="row" style="margin-top:8px"><label>Your team<select id="bt">${B.teams.map((t,i)=>`<option value="${i}">${esc(t.n)}</option>`).join("")}</select></label><label>Your name<input id="bn" maxlength="24" value="${esc(bname)}"></label></div><p style="margin:12px 0 0"><button id="bbtn"></button></p><div class="note" id="bnote" role="status"></div></div>`;if(bteam>=0&&bteam<B.teams.length)$("bt").value=bteam}
+  const bb=$("bbtn"),ti=+$("bt").value,t=B.teams[ti];
+  bb.disabled=!(lv&&c.lead!==ti&&t.sq.length<B.max&&t.purse>=c.next);
+  bb.textContent=!lv?"Waiting for the next player":c.lead===ti?"Your team holds the highest bid":t.sq.length>=B.max?"Your squad is full":t.purse<c.next?"Not enough purse":"Bid "+fmt(c.next);
+ }else $("bp").innerHTML="";
+ $("bl").innerHTML=`<h2 class="sec">Teams and purses</h2><div class="squads">${B.teams.map(t=>`<div class="sq"><h3>${esc(t.n)}</h3><div class="meta">Purse left ${fmt(t.purse)} · ${t.sq.length}/${B.max} players</div><ul>${t.sq.length?t.sq.map(s=>`<li><span>${esc(s[0])}</span><b>${fmt(s[1])}</b></li>`).join(""):'<li class="empty">No players yet</li>'}</ul></div>`).join("")}</div><h2 class="sec">Players</h2><div class="queue">${B.pl.map(p=>`<div class="q"><div><b>${esc(p[0])}</b><small>${p[1]?"Shirt "+esc(p[1])+" · ":""}${ROLEN[p[2]]||""}</small></div><span class="tag ${p[3]==="live"?"live":p[3]==="sold"?"sold":""}">${p[3]==="live"?"On the block":p[3]==="sold"?esc(B.teams[p[4]].n)+" "+fmt(p[5]):p[3]==="unsold"?"Unsold":"Waiting"}</span></div>`).join("")}</div>`;
+}
+if(location.hash==="#bidders")bidderView();else{setup();initDb()}
+</script>
+</body>
+</html>
